@@ -145,7 +145,7 @@ function ArticlesTab() {
       title: newTitle,
       excerpt: newExcerpt,
       body: newBody,
-      imageUrl: newImageUrl || "/img/news/default.jpg",
+      imageUrl: newImageUrl || "/images/aktuality/obnova-portalu-Ceskeprodukty-640x480.jpg",
       author: newAuthor || "Redakce",
       status,
       publishedAt: status === "published" ? now : undefined,

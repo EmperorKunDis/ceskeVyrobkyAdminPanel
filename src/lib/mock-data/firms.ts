@@ -81,6 +81,21 @@ const LAST_NAMES = [
   "Marková", "Veselá", "Tichá", "Fialová",
 ];
 
+const FIRM_PHOTOS = [
+  "/images/katalog/3D-tisk-ukazka-barev-stojanky-na-mobil-a-zetony-do-kosiku-640x480.jpg",
+  "/images/katalog/900x600-SYNBIOTEX-air-640x480.jpg",
+  "/images/katalog/bezbarierovy-dum-640x480.jpg",
+  "/images/katalog/enerca-power-logo-640x480.jpg",
+  "/images/katalog/fotovoltaika-Vsevid-640x480.jpg",
+  "/images/katalog/logo-Jiri-Vacek-VOPP-640x480.jpg",
+  "/images/katalog/logo-RPM-garage-640x480.jpg",
+  "/images/katalog/Melivita-svacinka-logo-640x480.jpg",
+  "/images/katalog/OKA-flights-services-logo-640x480.jpg",
+  "/images/katalog/Olsar-stresni-kos-640x480.png",
+  "/images/katalog/syrarna-rolls-syry-640x480.jpg",
+  "/images/katalog/Zahrada-zivlu-640x480.jpg",
+];
+
 const DESC_TEMPLATES = [
   "Výroba a distribuce kvalitních produktů v oblasti {cat} pro český a evropský trh.",
   "Český výrobce a dodavatel v segmentu {cat}. Certifikovaná kvalita.",
@@ -149,7 +164,7 @@ function generateFirmByIndex(index: number): Firm {
 
   const maxPhotos = tier === "business" ? 3 : tier === "premium" ? 2 : 1;
   const photoCount = Math.floor(rand() * (maxPhotos + 1));
-  const photos = Array.from({ length: photoCount }, (_, j) => `/img/firms/${emailDomain}-${j + 1}.jpg`);
+  const photos = Array.from({ length: photoCount }, (_, j) => FIRM_PHOTOS[(index + j) % FIRM_PHOTOS.length]);
 
   const dayOffset = Math.floor(rand() * 730);
   const created = new Date(2023, 0, 1);
