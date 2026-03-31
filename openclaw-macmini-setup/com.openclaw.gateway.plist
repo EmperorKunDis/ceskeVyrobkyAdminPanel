@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+  OpenClaw Gateway launchd daemon
+  Instalace: cp com.openclaw.gateway.plist ~/Library/LaunchAgents/
+              launchctl load ~/Library/LaunchAgents/com.openclaw.gateway.plist
+
+  Toto zajisti ze OpenClaw gateway automaticky startuje po restartu MacMini.
+-->
+<dict>
+    <key>Label</key>
+    <string>com.openclaw.gateway</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <!-- Uprav cestu podle: which openclaw -->
+        <string>/usr/local/bin/openclaw</string>
+        <string>gateway</string>
+        <string>--port</string>
+        <string>18789</string>
+    </array>
+
+    <!-- Automaticky spustit pri prihlaseni -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- Restartovat pri padu -->
+    <key>KeepAlive</key>
+    <true/>
+
+    <!-- Pockat 10s pred restartem -->
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+
+    <!-- Environment variables -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>ANTHROPIC_API_KEY</key>
+        <!-- VYPLNIT: Tvuj Anthropic API key -->
+        <string>sk-ant-XXXXX</string>
+
+        <key>ELEVENLABS_API_KEY</key>
+        <!-- VYPLNIT: Tvuj ElevenLabs API key -->
+        <string>xi_XXXXX</string>
+
+        <key>ELEVENLABS_VOICE_ID</key>
+        <!-- VYPLNIT: Tvuj Voice ID -->
+        <string>XXXXX</string>
+
+        <key>PATH</key>
+        <string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
+
+        <key>HOME</key>
+        <!-- VYPLNIT: Home directory na MacMini -->
+        <string>/Users/TVUJ_USERNAME</string>
+    </dict>
+
+    <!-- Logy -->
+    <key>StandardOutPath</key>
+    <!-- VYPLNIT: Uprav username -->
+    <string>/Users/TVUJ_USERNAME/.openclaw/logs/gateway-stdout.log</string>
+
+    <key>StandardErrorPath</key>
+    <!-- VYPLNIT: Uprav username -->
+    <string>/Users/TVUJ_USERNAME/.openclaw/logs/gateway-stderr.log</string>
+
+    <!-- Pracovni adresar -->
+    <key>WorkingDirectory</key>
+    <!-- VYPLNIT: Uprav username -->
+    <string>/Users/TVUJ_USERNAME/.openclaw</string>
+</dict>
+</plist>

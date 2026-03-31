@@ -1,92 +1,113 @@
 "use client";
 
-import { Button } from "@heroui/react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Building2 } from "lucide-react";
-
-const stats = [
-  { value: "300+", label: "firem v katalogu" },
-  { value: "40+", label: "kategorii" },
-  { value: "72", label: "okresu CR" },
-];
+import { Facebook, Instagram, Youtube, Mail, Phone } from "lucide-react";
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden py-24 sm:py-32">
-      {/* Background gradient */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-0 -translate-x-1/2 h-[600px] w-[800px] rounded-full bg-primary/15 blur-[120px]" />
-        <div className="absolute right-0 top-1/3 h-[400px] w-[400px] rounded-full bg-secondary/10 blur-[100px]" />
-      </div>
+    <section className="relative min-h-[600px] flex items-center justify-center overflow-hidden -mt-16">
+      {/* Background image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/images/hlavni/fotovoltaika-Vsevid-hlavni-strana.jpg')",
+        }}
+      />
+      {/* Dark overlay */}
+      <div className="absolute inset-0 bg-black/50" />
 
-      <div className="mx-auto max-w-5xl px-6 text-center">
+      {/* Content */}
+      <div className="relative z-10 mx-auto max-w-4xl px-6 pt-16 text-center">
+        {/* Social media icons */}
         <motion.div
+          className="mb-8 flex items-center justify-center gap-4"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+        >
+          <a
+            href="https://facebook.com/ceskeproduktycz"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors hover:bg-blue-600"
+          >
+            <Facebook size={18} />
+          </a>
+          <a
+            href="https://instagram.com/ceskeproduktycz"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors hover:bg-pink-600"
+          >
+            <Instagram size={18} />
+          </a>
+          <a
+            href="https://youtube.com/@vsevidholding8256"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors hover:bg-red-600"
+          >
+            <Youtube size={18} />
+          </a>
+          <a
+            href="mailto:obchod@ceskeprodukty.cz"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors hover:bg-green-600"
+          >
+            <Mail size={18} />
+          </a>
+          <a
+            href="tel:+420776187197"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors hover:bg-green-600"
+          >
+            <Phone size={18} />
+          </a>
+        </motion.div>
+
+        {/* Heading */}
+        <motion.h1
+          className="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
         >
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              30 let
-            </span>{" "}
-            podpory ceskych firem a produktu
-          </h1>
-        </motion.div>
+          30 let podpory českých firem a produktů
+        </motion.h1>
 
+        {/* Subtitle */}
         <motion.p
-          className="mx-auto mt-6 max-w-2xl text-lg text-default-500 sm:text-xl"
+          className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
         >
-          Podporujeme kvalitni, domaci a poctive ceske produkty. Socialni podnik
-          zamestnavajici osoby se zdravotnim postizenim provozuje nejvetsi
-          katalog ceskych firem.
+          Podporujeme kvalitní, domácí a poctivé české produkty. Sociální podnik
+          zaměstnávající osoby se zdravotním postižením provozuje největší
+          katalog českých firem.
         </motion.p>
 
+        {/* CTA Buttons */}
         <motion.div
-          className="mx-auto mt-10 flex flex-wrap items-center justify-center gap-8 sm:gap-12"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" }}
-        >
-          {stats.map((stat) => (
-            <div key={stat.label} className="text-center">
-              <div className="text-2xl font-bold sm:text-3xl">{stat.value}</div>
-              <div className="mt-1 text-sm text-default-500">{stat.label}</div>
-            </div>
-          ))}
-        </motion.div>
-
-        <motion.div
-          className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
+          className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.4, ease: "easeOut" }}
         >
-          <Button
-            as={Link}
-            href="/katalog"
-            color="primary"
-            size="lg"
-            radius="full"
-            endContent={<ArrowRight size={18} />}
-            className="font-semibold px-8"
+          <Link
+            href="/kontakt"
+            className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-8 py-3 text-base font-semibold text-white shadow-lg transition-colors hover:bg-blue-700"
           >
-            Prohlednout katalog
-          </Button>
-          <Button
-            as={Link}
-            href="/dashboard/registrations"
-            variant="bordered"
-            size="lg"
-            radius="full"
-            startContent={<Building2 size={18} />}
-            className="font-semibold px-8"
+            Kontakty
+          </Link>
+          <a
+            href="https://youtube.com/@vsevidholding8256"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center rounded-lg bg-red-600 px-8 py-3 text-base font-semibold text-white shadow-lg transition-colors hover:bg-red-700"
           >
-            Registrovat firmu
-          </Button>
+            YouTube
+          </a>
         </motion.div>
       </div>
     </section>

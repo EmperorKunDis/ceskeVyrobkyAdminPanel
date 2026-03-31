@@ -1,0 +1,134 @@
+{
+  // ============================================
+  // OpenClaw Gateway Configuration
+  // Ulozit do: ~/.openclaw/openclaw.json
+  // ============================================
+
+  "gateway": {
+    "port": 18789,
+    // "lan" = pristupne z lokalni site, "localhost" = jen local
+    "bind": "localhost",
+    "auth": {
+      // Token z .env - OPENCLAW_GATEWAY_TOKEN
+      "token": "${OPENCLAW_GATEWAY_TOKEN}"
+    },
+    "http": {
+      "endpoints": {
+        // DULEZITE: Toto musi byt zapnute pro ElevenLabs integraci
+        "chatCompletions": {
+          "enabled": true
+        }
+      }
+    }
+  },
+
+  // --- LLM Modely ---
+  "agents": {
+    "defaults": {
+      // Primarni model (levnejsi pro bezne dotazy)
+      "model": "anthropic/claude-sonnet-4-5-20250929",
+      // Fallback na silnejsi model kdyz je treba
+      "fallbackModels": [
+        "anthropic/claude-opus-4-6"
+      ],
+      // Maximalni pocet souboeznych tasku
+      "concurrency": {
+        "main": 4,
+        "sub": 8
+      },
+      // Memory a kontext
+      "memory": {
+        "enabled": true,
+        "embedModel": "openai/text-embedding-3-small"
+      },
+      "session": {
+        "compactAt": 40000,
+        "cacheTtl": 21600
+      }
+    }
+  },
+
+  // --- Voice / Talk Mode ---
+  "talk": {
+    // ElevenLabs API key z .env
+    "apiKey": "${ELEVENLABS_API_KEY}",
+    // Voice ID - vyber z ElevenLabs Voice Library
+    "voiceId": "${ELEVENLABS_VOICE_ID}",
+    // TTS model
+    "modelId": "eleven_v3",
+    // Audio format
+    "outputFormat": "mp3_44100_128",
+    // Prerusit mluveni kdyz uzivatel zacne mluvit
+    "interruptOnSpeech": true,
+    // Stability hlasu (0.0, 0.5, nebo 1.0)
+    "stability": 0.5
+  },
+
+  // --- Komunikacni kanaly ---
+  "channels": {
+
+    // Telegram (volitelne)
+    "telegram": {
+      "enabled": false,
+      "botToken": "${TELEGRAM_BOT_TOKEN}",
+      "dmPolicy": "allowlist",
+      "allowFrom": [
+        // Telegram username nebo ID - pridat sve
+      ],
+      "groups": {
+        "enabled": false
+      }
+    },
+
+    // WhatsApp (volitelne)
+    "whatsapp": {
+      "enabled": false,
+      "phoneNumberId": "${WHATSAPP_PHONE_NUMBER_ID}",
+      "accessToken": "${WHATSAPP_ACCESS_TOKEN}"
+    },
+
+    // Discord (volitelne)
+    "discord": {
+      "enabled": false,
+      "botToken": "${DISCORD_BOT_TOKEN}",
+      "applicationId": "${DISCORD_APPLICATION_ID}",
+      "dmPolicy": "allowlist",
+      "allowFrom": [
+        // Discord user IDs - pridat sve
+      ]
+    }
+  },
+
+  // --- Nastroje ---
+  "tools": {
+    "webSearch": {
+      "enabled": true,
+      "provider": "brave",
+      "apiKey": "${BRAVE_API_KEY}"
+    },
+    "webFetch": {
+      "enabled": true
+    },
+    "exec": {
+      "enabled": true
+    },
+    "files": {
+      "enabled": true,
+      "read": true,
+      "write": true
+    }
+  },
+
+  // --- TTS pro kanaly (Telegram/Discord audio zpravy) ---
+  "tts": {
+    "provider": "elevenlabs",
+    "voiceId": "${ELEVENLABS_VOICE_ID}",
+    "apiKey": "${ELEVENLABS_API_KEY}"
+  },
+
+  // --- Logovani ---
+  "logging": {
+    "level": "info",
+    "redactSecrets": true
+  }
+}

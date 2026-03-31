@@ -39,9 +39,8 @@ export default function MarketingLayout({
         isMenuOpen={isMenuOpen}
         onMenuOpenChange={setIsMenuOpen}
         maxWidth="xl"
-        isBordered
         classNames={{
-          base: "bg-background/70 backdrop-blur-lg",
+          base: "absolute top-0 left-0 right-0 z-50 bg-transparent",
           wrapper: "px-6",
         }}
       >
@@ -57,8 +56,8 @@ export default function MarketingLayout({
               <Link
                 href={link.href}
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary",
-                  pathname === link.href ? "text-primary" : "text-default-500"
+                  "text-sm font-medium transition-colors hover:text-blue-300",
+                  pathname === link.href ? "text-white font-semibold" : "text-white/80"
                 )}
               >
                 {link.label}
@@ -75,11 +74,10 @@ export default function MarketingLayout({
             <Button
               as={Link}
               href="/dashboard"
-              color="primary"
-              variant="flat"
+              variant="bordered"
               radius="full"
               size="sm"
-              className="font-semibold"
+              className="font-semibold text-white border-white/50 hover:bg-white/10"
             >
               Přihlásit se
             </Button>

@@ -1,0 +1,19 @@
+# ============================================
+# ngrok Configuration
+# ============================================
+# Ulozit do: ~/.config/ngrok/ngrok.yml
+#
+# DULEZITE: Nahrad XXXXX hodnotami z .env
+
+version: "3"
+
+# Tvuj ngrok authtoken z https://dashboard.ngrok.com/get-started/your-authtoken
+authtoken: XXXXX
+
+tunnels:
+  openclaw:
+    proto: http
+    addr: 18789
+    # Static domain z ngrok dashboardu
+    # Vytvorit na: https://dashboard.ngrok.com/domains
+    domain: tvoje-domena.ngrok-free.app
